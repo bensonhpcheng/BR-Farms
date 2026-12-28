@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "series": [
+    {
+      "id": "breakroom",
+      "title": "The Breakroom",
+      "logline": "Four hybrid coworkers share one office breakroom, one microwave, and zero chill. Every episode is a workplace dispute that spirals.",
+      "setting": "A fluorescent-lit office breakroom: humming fridge, passive-aggressive sticky notes, a microwave with a 'DO NOT' sign, a window onto a cubicle farm.",
+      "look": "Glossy 3D cartoon, saturated colors, big expressive eyes, consistent character sheets.",
+      "cast": [
+        {
+          "name": "Broccolini Buffray",
+          "look": "Broccoli floret head, tiny reading glasses, cardigan, lanyard",
+          "role": "Office manager who enforces breakroom rules nobody agreed to",
+          "voice": "brisk, nasal, mid pitch",
+          "catchphrase": "Per breakroom policy..."
+        },
+        {
+          "name": "Mugshot",
+          "look": "Ceramic coffee mug with a raccoon face and a tail made of a spoon",
+          "role": "Chaos agent who 'borrows' everyone's lunch",
+          "voice": "gravelly, fast, mischievous",
+          "catchphrase": "Finders keepers, sippers weepers."
+        },
+        {
+          "name": "Sir Toasterton",
+          "look": "Chrome toaster in a tiny suit, toast slices pop up as eyebrows",
+          "role": "Dramatic senior employee, narrates everything like a soap opera",
+          "voice": "deep, theatrical British",
+          "catchphrase": "This is... unprecedented."
+        },
+        {
+          "name": "Nanabyte",
+          "look": "Banana with a laptop sticker on its peel, headset",
+          "role": "Intern who knows everything and says nothing until the twist",
+          "voice": "soft, deadpan, young",
+          "catchphrase": "I have the receipts."
+        }
+      ],
+      "formulas": [
+        {
+          "id": "missing_lunch",
+          "beats": [
+            "Someone's labeled lunch vanishes",
+            "Accusations fly",
+            "Fake evidence planted",
+            "Nanabyte reveals footage",
+            "Culprit twist + catchphrase button"
+          ]
+        },
+        {
+          "id": "microwave_war",
+          "beats": [
+            "Fish reheated in the microwave",
+            "Broccolini posts a new rule",
+            "Mugshot breaks it on purpose",
+            "Escalation to a breakroom tribunal",
+            "Rule backfires on Broccolini"
+          ]
+        },
+        {
+          "id": "performance_review",
+          "beats": [
+            "Reviews announced",
+            "Each coworker brags",
+            "Sir Toasterton dramatizes",
+            "Scores swapped",
+            "Intern wins, cliffhanger for next quarter"
+          ]
+        }
+      ],
+      "hashtags": [
+        "#thebreakroom",
+        "#brainrot",
+        "#aianimation",
+        "#officememes",
+        "#cartooncomedy"
+      ]
+    },
+    {
+      "id": "laundromat",
+      "title": "Spin Cycle City",
+      "logline": "A 24-hour laundromat run by sock, lint and detergent hybrids, where every lost sock has a story and the night shift gets weird.",
+      "setting": "Neon-lit laundromat at night: rows of spinning machines, a lost-and-found bin that is basically a portal, a claw machine, rain on the window.",
+      "look": "Soft 3D cartoon with neon rim light; spinning drums as constant background motion.",
+      "cast": [
+        {
+          "name": "Sudsy",
+          "look": "Soap bubble creature with a detergent-bottle hat and tiny arms",
+          "role": "Owner, relentlessly cheerful, hides the laundromat's secrets",
+          "voice": "bubbly, high, sing-song",
+          "catchphrase": "Fresh start, fresh spin!"
+        },
+        {
+          "name": "Lint Larry",
+          "look": "Ball of lint with googly eyes and dryer-sheet cape",
+          "role": "Conspiracy theorist who lives in the dryer vent",
+          "voice": "whispery, paranoid",
+          "catchphrase": "The vent knows."
+        },
+        {
+          "name": "Socktopus",
+          "look": "Octopus made of mismatched socks, each tentacle a different pattern",
+          "role": "Lost-and-found detective",
+          "voice": "cool, slow, noir",
+          "catchphrase": "Every sock has a pair. Eventually."
+        },
+        {
+          "name": "Quarterzilla",
+          "look": "Giant coin with tiny legs and a crown",
+          "role": "Demands payment for everything, secretly lonely",
+          "voice": "booming, dramatic",
+          "catchphrase": "Insert. Coin. NOW."
+        }
+      ],
+      "formulas": [
+        {
+          "id": "lost_sock_case",
+          "beats": [
+            "Customer reports a missing sock",
+            "Socktopus investigates",
+            "Lint Larry blames the vent",
+            "Red herring in the claw machine",
+            "Sock found in unexpected place, pair reunited"
+          ]
+        },
+        {
+          "id": "night_shift",
+          "beats": [
+            "Sudsy leaves the night shift alone",
+            "Machines start acting strange",
+            "Quarterzilla demands coins",
+            "Chaos escalates",
+            "Reveal + cliffhanger"
+          ]
+        },
+        {
+          "id": "mystery_item",
+          "beats": [
+            "Strange item left in a washer",
+            "Each character claims it",
+            "Bidding war in quarters",
+            "Item does something absurd",
+            "Punchline button"
+          ]
+        }
+      ],
+      "hashtags": [
+        "#spincyclecity",
+        "#brainrot",
+        "#aianimation",
+        "#oddlysatisfying",
+        "#cartooncomedy"
+      ]
+    },
+    {
+      "id": "bodega",
+      "title": "Bodega After Dark",
+      "logline": "A corner-store crew of snack and appliance hybrids handles bizarre late-night customers, rival shops, and the eternal question of who ate the inventory.",
+      "setting": "A cramped city bodega at night: buzzing deli case, lottery tickets, a cat-shaped security camera, rain and streetlights outside.",
+      "look": "Bold 3D cartoon, warm interior vs cool street light, quick whip pans.",
+      "cast": [
+        {
+          "name": "Deli Donut",
+          "look": "Glazed donut with a deli apron and a tiny mustache",
+          "role": "Owner, protective of the store, terrible at math",
+          "voice": "warm, tired, Brooklyn-ish",
+          "catchphrase": "That's gonna cost extra."
+        },
+        {
+          "name": "Chill-E",
+          "look": "Mini fridge with frosty eyebrows and wheels",
+          "role": "Keeps drinks cold and gossip colder",
+          "voice": "cool, slow, deadpan",
+          "catchphrase": "Stay frosty."
+        },
+        {
+          "name": "Pretzel Pretzella",
+          "look": "Pretzel twisted into a dramatic pose, hoop earrings",
+          "role": "Drama queen stock clerk",
+          "voice": "sassy, fast",
+          "catchphrase": "I'm twisted, not stupid."
+        },
+        {
+          "name": "Scanner Sam",
+          "look": "Barcode scanner with a single glowing eye and little legs",
+          "role": "Knows the price of everything, including secrets",
+          "voice": "robotic beep-accented",
+          "catchphrase": "Beep. Price check on that lie."
+        }
+      ],
+      "formulas": [
+        {
+          "id": "weird_customer",
+          "beats": [
+            "Strange customer enters at 2 AM",
+            "Bizarre request",
+            "Crew argues how to handle it",
+            "Request escalates",
+            "Twist: customer is a regular in disguise"
+          ]
+        },
+        {
+          "id": "rival_shop",
+          "beats": [
+            "New shop opens across the street",
+            "Sales drop",
+            "Pretzella plans revenge promo",
+            "Plan goes wrong",
+            "Rivals team up, cliffhanger"
+          ]
+        },
+        {
+          "id": "inventory_mystery",
+          "beats": [
+            "Snacks missing from shelf",
+            "Scanner Sam audits",
+            "Each suspect has an alibi",
+            "Security footage twist",
+            "Culprit reveal + button"
+          ]
+        }
+      ],
+      "hashtags": [
+        "#bodegaafterdark",
+        "#brainrot",
+        "#aianimation",
+        "#cartooncomedy",
+        "#nightshift"
+      ]
+    }
+  ]
+}

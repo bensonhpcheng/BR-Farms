@@ -1,0 +1,17 @@
+# Copy to config/trends.yaml and edit.
+version: 1
+sources:
+  - name: veedio_tiktok_ai_brainrot
+    url: https://www.veedio.co/trending/tiktok/ai-brainrot
+    kind: html_headings
+  - name: veedio_shorts_ai_brainrot
+    url: https://www.veedio.co/trending/youtube-shorts/ai-brainrot
+    kind: html_headings
+  - name: google_trends_daily_us
+    url: https://trends.google.com/trending/rss?geo=US
+    kind: rss
+  - name: reddit_brainrot_top_week
+    url: https://www.reddit.com/r/brainrot/top/.rss?t=week
+    kind: rss
+keywords_boost: [brainrot, ai, cartoon, story, animation, fruit, character, episode, part]
+manual_file: data/trends_manual.json

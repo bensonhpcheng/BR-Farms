@@ -1,0 +1,35 @@
+# Copy to config/channels.yaml and edit handles. Times are America/New_York.
+# publisher: manual = write a posting sheet for a human; youtube_api = upload via YouTube Data API
+# (requires client_secrets.json + OAuth); tiktok/instagram APIs need approved apps, so default is manual.
+version: 1
+timezone: America/New_York
+defaults:
+  min_duration_s: 60
+  max_duration_s: 90
+  ai_label: true
+channels:
+  - id: tiktok_main
+    platform: tiktok
+    handle: "@YOUR_TIKTOK"
+    series: [breakroom, laundromat, bodega]
+    posts_per_day: 3
+    slots: ["12:30", "18:30", "21:30"]
+    publisher: manual
+    require_min_duration_s: 60   # TikTok Creator Rewards: eligible videos are >= 1 minute
+  - id: youtube_main
+    platform: youtube_shorts
+    handle: "@YOUR_CHANNEL"
+    series: [breakroom, laundromat, bodega]
+    posts_per_day: 3
+    slots: ["13:00", "17:00", "20:30"]
+    publisher: youtube_api
+    require_min_duration_s: 0
+  - id: instagram_main
+    platform: instagram_reels
+    handle: "@YOUR_IG"
+    series: [breakroom, laundromat, bodega]
+    posts_per_day: 2
+    slots: ["12:00", "19:30"]
+    publisher: manual
+    require_min_duration_s: 0
+stagger_minutes_between_platforms: 30

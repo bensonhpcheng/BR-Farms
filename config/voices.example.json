@@ -1,0 +1,31 @@
+{
+  "elevenlabs": {
+    "NARRATOR": "ELEVENLABS_VOICE_ID_NARRATOR",
+    "Broccolini Buffray": "VOICE_ID",
+    "Mugshot": "VOICE_ID",
+    "Sir Toasterton": "VOICE_ID",
+    "Nanabyte": "VOICE_ID"
+  },
+  "openai": {
+    "NARRATOR": "alloy",
+    "Broccolini Buffray": "nova",
+    "Mugshot": "onyx",
+    "Sir Toasterton": "fable",
+    "Nanabyte": "shimmer",
+    "Sudsy": "shimmer",
+    "Lint Larry": "onyx",
+    "Socktopus": "echo",
+    "Quarterzilla": "fable",
+    "Deli Donut": "onyx",
+    "Chill-E": "echo",
+    "Pretzel Pretzella": "nova",
+    "Scanner Sam": "alloy"
+  },
+  "edge": {
+    "NARRATOR": "en-US-GuyNeural",
+    "Broccolini Buffray": "en-US-AriaNeural",
+    "Mugshot": "en-US-GuyNeural",
+    "Sir Toasterton": "en-GB-RyanNeural",
+    "Nanabyte": "en-US-AnaNeural"
+  }
+}

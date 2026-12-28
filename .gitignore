@@ -12,3 +12,13 @@ metadata/
 .venv/
 pipelines/jre_pods/.env
 pipelines/jre_pods/fail_logs
+
+# 2026 workflow
+.env
+youtube_token.json
+!config/*.json
+data/
+assets/scenes/
+assets/backgrounds/
+*.wav
+*.ass
