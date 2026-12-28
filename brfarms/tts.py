@@ -3,8 +3,12 @@
 Providers (TTS_PROVIDER env):
   elevenlabs  - ELEVENLABS_API_KEY, voice ids mapped per character in config/voices.json
   openai      - OPENAI_API_KEY, TTS_OPENAI_MODEL (default gpt-4o-mini-tts)
-  edge        - free Microsoft Edge voices via the optional 'edge-tts' package (pip install edge-tts)
-  silent      - placeholder tone track sized to the shot (default when nothing is configured)
+  edge        - free Microsoft Edge voices via the optional 'edge-tts' package (pip install edge-tts).
+                DEFAULT (decision Dec 28, 2026) when TTS_PROVIDER is unset and edge-tts is installed.
+  silent      - placeholder tone track sized to the shot (fallback when edge-tts is not installed)
+
+Edge voice map entries (config/voices.json or config/voices.example.json) may be a voice name string
+or an object {"voice": ..., "rate": "+10%", "pitch": "-5Hz", "volume": "+0%"}.
 
 Output per episode: data/audio/<episode_id>/shot_XX.mp3|wav, voice.wav (full mix), timings.json
 timings.json: [{"shot": i, "start": s, "end": e, "words": [{"w":..., "start":..., "end":...}]}]
@@ -87,13 +91,61 @@ def _openai(text: str, out: Path, voice: str) -> None:
         out.write_bytes(r.read())
 
 
-def _edge(text: str, out: Path, voice: str) -> None:
+def edge_available() -> bool:
+    try:
+        import edge_tts  # type: ignore  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def default_provider() -> str:
+    """TTS_PROVIDER if set; otherwise edge when edge-tts is installed, else silent."""
+    env = (os.getenv("TTS_PROVIDER") or "").strip().lower()
+    if env:
+        return env
+    return "edge" if edge_available() else "silent"
+
+
+def _edge_spec(entry: Any) -> dict[str, str]:
+    if isinstance(entry, dict):
+        return {"voice": entry.get("voice", "en-US-GuyNeural"), "rate": entry.get("rate", "+0%"),
+                "pitch": entry.get("pitch", "+0Hz"), "volume": entry.get("volume", "+0%")}
+    return {"voice": entry or "en-US-GuyNeural", "rate": "+0%", "pitch": "+0Hz", "volume": "+0%"}
+
+
+def _edge(text: str, out: Path, spec: dict[str, str]) -> list[dict[str, Any]] | None:
+    """Synthesize with Edge TTS and return word timings (seconds, relative to the audio start)."""
     import asyncio
     import edge_tts  # type: ignore
 
+    words: list[dict[str, Any]] = []
+
     async def go():
-        await edge_tts.Communicate(text, voice).save(str(out))
+        audio = bytearray()
+        comm = edge_tts.Communicate(text, spec["voice"], rate=spec["rate"], pitch=spec["pitch"],
+                                    volume=spec["volume"], boundary="WordBoundary")
+        async for ch in comm.stream():
+            if ch["type"] == "audio":
+                audio.extend(ch["data"])
+            elif ch["type"] == "WordBoundary":
+                start = ch["offset"] / 1e7  # 100-ns ticks
+                words.append({"w": ch["text"], "start": round(start, 3),
+                              "end": round(start + ch["duration"] / 1e7, 3)})
+        if not audio:
+            raise RuntimeError("edge-tts returned no audio")
+        out.write_bytes(bytes(audio))
+
     asyncio.run(go())
+    return words or None
+
+
+def _align_to_script(text: str, words: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Use the script's own tokens (with punctuation) when they line up 1:1 with TTS word boundaries."""
+    toks = text.split()
+    if len(toks) == len(words):
+        return [{**w, "w": t} for w, t in zip(words, toks)]
+    return words
 
 
 def _even_words(text: str, start: float, dur: float) -> list[dict[str, Any]]:
@@ -107,7 +159,7 @@ def _even_words(text: str, start: float, dur: float) -> list[dict[str, Any]]:
 def synthesize_episode(script_path: str | Path, provider: str | None = None) -> dict[str, Any]:
     load_env()
     script = read_json(script_path)
-    provider = (provider or os.getenv("TTS_PROVIDER") or "silent").lower()
+    provider = (provider or default_provider()).lower()
     vmap = voice_map().get(provider, {})
     out_dir = ROOT / "data" / "audio" / script["episode_id"]
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -130,7 +182,20 @@ def synthesize_episode(script_path: str | Path, provider: str | None = None) -> 
             elif provider == "openai":
                 _openai(text, raw, vmap.get(speaker) or vmap.get("NARRATOR") or "alloy")
             elif provider == "edge":
-                _edge(text, raw, vmap.get(speaker) or vmap.get("NARRATOR") or "en-US-GuyNeural")
+                spec = _edge_spec(vmap.get(speaker) or vmap.get("NARRATOR"))
+                words = None
+                for attempt in range(3):  # transient websocket timeouts happen; retry before giving up
+                    try:
+                        words = _edge(text, raw, spec)
+                        break
+                    except Exception as ee:  # noqa: BLE001
+                        if attempt == 2:
+                            raise
+                        log.warning("edge-tts shot %d attempt %d failed (%s); retrying", i, attempt + 1, type(ee).__name__)
+                        import time
+                        time.sleep(1.5 * (attempt + 1))
+                if words:
+                    words = _align_to_script(text, words)
             else:
                 raise ValueError("silent")
         except Exception as e:  # noqa: BLE001
@@ -144,7 +209,14 @@ def synthesize_episode(script_path: str | Path, provider: str | None = None) -> 
         fitted = out_dir / f"fit_{i:02d}.wav"
         if used != "silent":
             adur = probe_duration(raw)
-            tempo = min(1.35, max(1.0, adur / max(0.3, dur - 0.1))) if adur > dur else 1.0
+            if words:
+                # Edge adds ~0.5-1s of trailing silence; measure to the end of the last spoken word instead.
+                adur = min(adur, float(words[-1]["end"]) + 0.15)
+            # Speed up just enough to fit the whole line (cap 1.6x); beyond that the line gets cut, so warn.
+            tempo = max(1.0, adur / max(0.3, dur - 0.05)) if adur > dur else 1.0
+            if tempo > 1.6:
+                log.warning("shot %d: line needs %.2fx speed to fit %.2fs slot; capping at 1.6x (tail may be cut). Shorten the line.", i, tempo, dur)
+                tempo = 1.6
             _run(["ffmpeg", "-y", "-i", str(raw), "-af", f"atempo={tempo:.3f},apad", "-t", f"{dur:.2f}",
                   "-ar", str(SR), "-ac", "1", str(fitted)])
             scale = 1.0 / tempo
@@ -155,7 +227,10 @@ def synthesize_episode(script_path: str | Path, provider: str | None = None) -> 
             wlist = [{"w": w["w"], "start": round(t + w["start"] * scale, 3), "end": round(t + min(dur, w["end"] * scale), 3)} for w in words]
         else:
             wlist = _even_words(text, t + 0.05, max(0.3, dur - 0.15))
-        timings.append({"shot": i, "speaker": speaker, "start": round(t, 3), "end": round(t + dur, 3), "words": wlist, "provider": used})
+        entry = {"shot": i, "speaker": speaker, "start": round(t, 3), "end": round(t + dur, 3), "words": wlist, "provider": used}
+        if used == "edge":
+            entry["voice"] = _edge_spec(vmap.get(speaker) or vmap.get("NARRATOR"))
+        timings.append(entry)
         pieces.append(fitted)
         t += dur
 

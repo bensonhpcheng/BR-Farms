@@ -117,12 +117,15 @@ trends -> ideas -> scripts -> TTS -> compose (1.5-2.5s cuts, hook, synced captio
 ## Quick start (no API keys needed)
 ```bash
 python -m brfarms trends
+python -m brfarms batch --count 3 --offline --layout split   # one episode per series, in rotation
 python -m brfarms produce --series breakroom --offline --layout split
 python -m brfarms schedule --days 1
 python -m brfarms analytics
 ```
 
 Series: `breakroom` (The Breakroom), `laundromat` (Spin Cycle City), `bodega` (Bodega After Dark).
+
+**Decision (Dec 28, 2026):** launch all three series in rotation (`"rotation"` in `config/series.json`). `python -m brfarms script --count 3` or `python -m brfarms batch --count 3` produces the next episodes in rotation order. **Voice:** free Microsoft Edge TTS is the default (`pip install -r requirements-2026.txt`). Per-character Edge voices are in `config/voices.example.json`.
 
 ## Docs
 - [docs/WORKFLOW.md](docs/WORKFLOW.md): research → ideation → production → posting → analytics

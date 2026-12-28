@@ -1,6 +1,6 @@
 # Optional extras for the 2026 pipeline. The core brfarms package runs on the Python stdlib + ffmpeg.
 pyyaml>=6.0        # optional; a small built-in YAML subset parser is used if missing
-edge-tts>=6.1      # optional free TTS provider
+edge-tts>=6.1      # default TTS provider (free Microsoft Edge neural voices)
 openai-whisper     # optional caption alignment (already in requirements.txt)
 google-api-python-client
 google-auth-oauthlib

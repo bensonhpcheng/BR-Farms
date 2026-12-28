@@ -1,4 +1,85 @@
 {
+  "_comment": "Edge neural voices chosen Dec 28, 2026 from `edge-tts --list-voices`, matched to each character's voice notes in config/series.json. rate/pitch are edge-tts prosody tweaks. Copy to config/voices.json to customize.",
+  "edge": {
+    "NARRATOR": {
+      "voice": "en-US-AndrewNeural",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "notes": "neutral, warm narrator"
+    },
+    "Broccolini Buffray": {
+      "voice": "en-US-AriaNeural",
+      "rate": "+12%",
+      "pitch": "+6Hz",
+      "notes": "brisk, nasal, mid pitch"
+    },
+    "Mugshot": {
+      "voice": "en-US-RogerNeural",
+      "rate": "+18%",
+      "pitch": "-8Hz",
+      "notes": "gravelly, fast, mischievous"
+    },
+    "Sir Toasterton": {
+      "voice": "en-GB-OliverNeural",
+      "rate": "-8%",
+      "pitch": "-14Hz",
+      "notes": "deep, theatrical British"
+    },
+    "Nanabyte": {
+      "voice": "en-US-AnaNeural",
+      "rate": "-4%",
+      "pitch": "+0Hz",
+      "notes": "soft, deadpan, young"
+    },
+    "Sudsy": {
+      "voice": "en-US-EmmaNeural",
+      "rate": "+10%",
+      "pitch": "+16Hz",
+      "notes": "bubbly, high, sing-song"
+    },
+    "Lint Larry": {
+      "voice": "en-US-SteffanNeural",
+      "rate": "-6%",
+      "pitch": "+8Hz",
+      "notes": "whispery, paranoid"
+    },
+    "Socktopus": {
+      "voice": "en-AU-WilliamMultilingualNeural",
+      "rate": "-14%",
+      "pitch": "-10Hz",
+      "notes": "cool, slow, noir"
+    },
+    "Quarterzilla": {
+      "voice": "en-US-ChristopherNeural",
+      "rate": "-6%",
+      "pitch": "-20Hz",
+      "notes": "booming, dramatic"
+    },
+    "Deli Donut": {
+      "voice": "en-US-BrianNeural",
+      "rate": "-8%",
+      "pitch": "-4Hz",
+      "notes": "warm, tired, Brooklyn-ish"
+    },
+    "Chill-E": {
+      "voice": "en-CA-LiamNeural",
+      "rate": "-12%",
+      "pitch": "-2Hz",
+      "notes": "cool, slow, deadpan"
+    },
+    "Pretzel Pretzella": {
+      "voice": "en-US-JennyNeural",
+      "rate": "+16%",
+      "pitch": "+4Hz",
+      "notes": "sassy, fast"
+    },
+    "Scanner Sam": {
+      "voice": "en-US-EricNeural",
+      "rate": "-2%",
+      "pitch": "-16Hz",
+      "notes": "robotic beep-accented"
+    }
+  },
   "elevenlabs": {
     "NARRATOR": "ELEVENLABS_VOICE_ID_NARRATOR",
     "Broccolini Buffray": "VOICE_ID",
@@ -20,12 +101,5 @@
     "Chill-E": "echo",
     "Pretzel Pretzella": "nova",
     "Scanner Sam": "alloy"
-  },
-  "edge": {
-    "NARRATOR": "en-US-GuyNeural",
-    "Broccolini Buffray": "en-US-AriaNeural",
-    "Mugshot": "en-US-GuyNeural",
-    "Sir Toasterton": "en-GB-RyanNeural",
-    "Nanabyte": "en-US-AnaNeural"
   }
 }

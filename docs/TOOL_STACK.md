@@ -1,6 +1,6 @@
 # Tool Stack (2026)
 
-The code in `brfarms/` is provider-agnostic. It runs end to end with **no paid keys**: offline template scripts, a placeholder voice, and placeholder scene cards. Swap in real providers through `.env`. Prices change often, so check each vendor's pricing page before committing. This doc does not quote prices.
+The code in `brfarms/` is provider-agnostic. It runs end to end with **no paid keys**: offline template scripts, Edge TTS voices (free, needs internet), and placeholder scene cards. Swap in real providers through `.env`. Prices change often, so check each vendor's pricing page before committing. This doc does not quote prices.
 
 ## By stage
 
@@ -8,7 +8,7 @@ The code in `brfarms/` is provider-agnostic. It runs end to end with **no paid k
 |-------|-----------------|---------------------|-------|
 | Trend scan | `brfarms/trends.py` (stdlib HTTP, RSS + public pages) | TikTok Creative Center (browser), Google Trends, YouTube/IG trending, third-party rankings such as [Veedio AI brainrot](https://www.veedio.co/trending/tiktok/ai-brainrot) | Public sources only. Log manual observations in `data/trends_manual.json`. |
 | Script | `brfarms/scripts.py` with an OpenAI-compatible chat API | Any strong chat LLM (OpenAI, xAI, local via Ollama) | Set `LLM_BASE_URL` / `LLM_MODEL`. The prompt template is in code. |
-| TTS | `brfarms/tts.py` | ElevenLabs (character voices, word timestamps via with-timestamps), OpenAI TTS, Edge TTS (free, unofficial package `edge-tts`) | Keep one fixed voice per character. |
+| TTS | `brfarms/tts.py` | **Edge TTS (default, free, unofficial package `edge-tts`)**, ElevenLabs (character voices, word timestamps via with-timestamps), OpenAI TTS | Keep one fixed voice per character. Edge supports rate/pitch tweaks, used to separate characters. |
 | Character / scene images | external, dropped into `assets/scenes/` | Image models with reference-image or character consistency features | Build a character sheet per cast member first. Reuse it as the reference every episode. |
 | Scene animation | external | Image-to-video models for 2–3s motion clips | Short clips suit 1.5–2.5s cuts. |
 | Backgrounds | generated test pattern fallback | Owned or generated satisfying/kinetic loops (no copyrighted gameplay) | `assets/backgrounds/*.mp4` |

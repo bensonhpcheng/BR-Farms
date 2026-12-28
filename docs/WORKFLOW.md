@@ -8,15 +8,19 @@ This is the upgraded operating workflow for BR-Farms. The original repo (May 202
 
 So the 2026 pipeline makes **original recurring-character series**: hybrid animal, object and food characters in a fixed sitcom-style setting (see [SERIES_BIBLE.md](SERIES_BIBLE.md)). The old harvest/slice code stays in the repo for reference, but it is not part of the monetizable workflow.
 
+## Launch decision (Dec 28, 2026)
+- **All three series launch in rotation:** `breakroom` → `laundromat` → `bodega` → repeat. The order lives in `config/series.json` under `"rotation"`. `python -m brfarms script`, `produce` and `batch` use the next series in rotation when `--series` is omitted (or `--series rotate`). The pointer is saved in `data/rotation_state.json`. Each series also cycles through its own formulas, so consecutive episodes of one series use different formulas.
+- **Voice:** free Microsoft Edge TTS (`edge-tts`) is the default provider. Each of the 12 characters plus NARRATOR has its own Edge neural voice with rate/pitch tweaks in `config/voices.example.json`. Captions use Edge's word-boundary timings.
+
 ## Pipeline at a glance
 
 | # | Stage | Command | Owner | Automation |
 |---|-------|---------|-------|------------|
 | 1 | Research / trend scan | `python -m brfarms trends` | Bot (daily routine) | Automated: public feeds and pages plus manual notes |
 | 2 | Ideation and scoring | `python -m brfarms ideas` | Bot proposes, Benson approves weekly | Semi: ranked by past performance |
-| 3 | Script | `python -m brfarms script --series <id>` | Bot | Automated: LLM with series bible and prompt template, offline fallback |
+| 3 | Script | `python -m brfarms script [--series <id>]` (rotates if omitted) | Bot | Automated: LLM with series bible and prompt template, offline fallback |
 | 4 | Script QA | review `data/scripts/*.json` | Benson (or bot checklist) | Manual gate: originality, distinct storyline, 60s+, hook |
-| 5 | Voice (TTS) | `python -m brfarms tts --script <file>` | Bot | Automated: ElevenLabs / OpenAI / Edge / placeholder |
+| 5 | Voice (TTS) | `python -m brfarms tts --script <file>` | Bot | Automated: Edge TTS by default (ElevenLabs / OpenAI / silent placeholder optional) |
 | 6 | Scene assets | image/video gen per shot into `assets/scenes/<episode_id>/shot_XX.png` | Bot plus human spot check | Semi: character sheets keep the look consistent |
 | 7 | Compose | `python -m brfarms compose --script <file> --layout split` | Bot | Automated: 1.5–2.5s cuts, hook overlay, synced captions |
 | 8 | Final QA | watch the render | Benson | Manual gate before anything is scheduled |
@@ -38,7 +42,7 @@ So the 2026 pipeline makes **original recurring-character series**: hybrid anima
 - Each idea needs a **distinct storyline**. YouTube names "characters put in the same situation over and over again with the same outcome" as non-monetizable ([policy](https://support.google.com/youtube/answer/1311392?hl=en)).
 
 ### 3. Scripting
-- `python -m brfarms script --series breakroom --count 3`. With `LLM_API_KEY` set it calls an OpenAI-compatible chat endpoint. Without a key, or with `--offline`, it fills a template so the rest of the pipeline can be tested.
+- `python -m brfarms script --count 3` writes the next 3 episodes in rotation (breakroom, laundromat, bodega). `python -m brfarms batch --count 3` does script → TTS → render for a rotating batch. Pass `--series <id>` to force one series. With `LLM_API_KEY` set it calls an OpenAI-compatible chat endpoint. Without a key, or with `--offline`, it fills a template so the rest of the pipeline can be tested.
 - The prompt (`brfarms/scripts.py::PROMPT_TEMPLATE`) enforces: 60–80s total, 1.5–2.5s shots, a hook in the first 2s, fixed cast and catchphrases, a distinct storyline versus recent titles, advertiser-friendly content, and a button, cliffhanger or loop ending.
 - `normalize()` clamps shot lengths and writes `warnings` when the episode is under 60s.
 
@@ -50,9 +54,9 @@ So the 2026 pipeline makes **original recurring-character series**: hybrid anima
 - [ ] The caption ends with a comment prompt.
 
 ### 5. Voice
-- `python -m brfarms tts --script data/scripts/<id>.json --provider elevenlabs|openai|edge|silent`.
-- Each character has a fixed voice (`config/voices.example.json`). Lines are fitted into their shot slot (speed-up capped at 1.35x, otherwise padded).
-- Word timings come from ElevenLabs alignment when available, otherwise they are spread evenly. `compose --whisper-align` refines them with Whisper.
+- `python -m brfarms tts --script data/scripts/<id>.json [--provider edge|openai|elevenlabs|silent]`. With no provider and no `TTS_PROVIDER`, Edge is used when `edge-tts` is installed, otherwise the silent placeholder. Edge calls retry up to 3 times on transient timeouts.
+- Each character has a fixed voice (`config/voices.example.json`). Lines are sped up just enough to fit their shot slot (cap 1.6x, measured to the end of the last spoken word) and padded with silence if short. A warning is logged if a line still can't fit.
+- Word timings come from Edge word boundaries (or ElevenLabs alignment), otherwise they are spread evenly. `compose --whisper-align` refines them with Whisper.
 
 ### 6. Scene assets
 - Generate one image (or short clip) per shot with your image/video tool, using the character sheets in the series bible as reference so the characters stay consistent.

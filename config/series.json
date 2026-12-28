@@ -1,5 +1,11 @@
 {
   "version": 1,
+  "rotation": [
+    "breakroom",
+    "laundromat",
+    "bodega"
+  ],
+  "rotation_note": "Decision Dec 28, 2026: launch all three series in rotation. script/produce/batch without --series take the next series in this order.",
   "series": [
     {
       "id": "breakroom",
