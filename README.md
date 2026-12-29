@@ -111,7 +111,7 @@ Built with rage, coffee, and machine learning. Whisper by OpenAI. yt-dlp is a gi
 The original pipeline harvested and re-sliced other creators' YouTube videos. Platform originality rules now penalize that approach (see [docs/WORKFLOW.md](docs/WORKFLOW.md)). The 2026 upgrade adds an original recurring-character pipeline in `brfarms/`:
 
 ```
-trends -> ideas -> scripts -> TTS -> compose (1.5-2.5s cuts, hook, synced captions) -> schedule -> analytics -> idea weights
+trends + Reddit inspiration scan -> ideas -> scripts -> storyboards -> TTS -> compose (1.5-2.5s cuts, hook, synced captions) -> schedule -> analytics -> idea weights
 ```
 
 ## Quick start (no API keys needed)
@@ -121,7 +121,12 @@ python -m brfarms batch --count 3 --offline --layout split   # one episode per s
 python -m brfarms produce --series breakroom --offline --layout split
 python -m brfarms schedule --days 1
 python -m brfarms analytics
+python -m brfarms reddit                                   # Reddit story-inspiration scan (also run by `trends`)
+python -m brfarms script --from-reddit data/trends/reddit_<YYYY-MM-DD>.json --pick 1 --offline
+python -m brfarms storyboard --script data/scripts/<id>.json
 ```
+
+**Reddit inspiration (Dec 28, 2026):** top posts from story subreddits are used for inspiration only. Each post is reduced to a conflict and remapped into an original episode for our cast; wording, usernames and details are never copied, and unsafe posts are skipped. Picks go to `data/trends/reddit_<YYYY-MM-DD>.json`. `batch` uses today's picks for at least 2 of every 3 episodes and writes a storyboard (`data/storyboards/<id>.md/.json`) for each episode. See "Reddit transformation rules" in [docs/SERIES_BIBLE.md](docs/SERIES_BIBLE.md).
 
 Series: `breakroom` (The Breakroom), `laundromat` (Spin Cycle City), `bodega` (Bodega After Dark).
 

@@ -15,3 +15,18 @@ sources:
     kind: rss
 keywords_boost: [brainrot, ai, cartoon, story, animation, fruit, character, episode, part]
 manual_file: data/trends_manual.json
+
+# Reddit story-inspiration scan (python -m brfarms reddit, also run by `trends`).
+# Inspiration only: top posts are reduced to a one-sentence conflict and remapped into original
+# episodes for our cast. Output: data/trends/reddit_<YYYY-MM-DD>.json
+reddit:
+  enabled: true
+  time_filter: day          # hour | day | week | month | year | all
+  limit_per_sub: 15
+  max_picks: 12             # picks written to the daily file
+  max_per_sub: 3            # keep the list varied across subreddits
+  min_score: 50             # ignored for RSS fallback (no scores available)
+  request_delay_s: 2.0      # polite pause between requests
+  subreddits: [AmItheAsshole, AITAH, MaliciousCompliance, pettyrevenge, ProRevenge, EntitledPeople, BestofRedditorUpdates, tifu, antiwork]
+  # Extra safety keywords to skip, added to the built-in list (abuse, minors, self-harm, sexual, violence, ...).
+  safety_keywords: []

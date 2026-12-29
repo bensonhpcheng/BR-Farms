@@ -346,10 +346,59 @@ def recent_titles(series_id: str) -> list[str]:
     return out
 
 
+# Conflict category (from the Reddit scan) -> the series formula whose beats fit it best.
+CATEGORY_FORMULA: dict[str, dict[str, str]] = {
+    "breakroom": {"credit_theft": "performance_review", "competition": "performance_review",
+                  "taken_belonging": "missing_lunch", "blame_shift": "missing_lunch", "secret_reveal": "missing_lunch",
+                  "rule_backfire": "microwave_war", "entitled_demand": "microwave_war",
+                  "favor_exploitation": "microwave_war", "shared_space": "microwave_war"},
+    "laundromat": {"taken_belonging": "lost_sock_case", "blame_shift": "lost_sock_case",
+                   "secret_reveal": "mystery_item", "competition": "mystery_item", "entitled_demand": "mystery_item",
+                   "shared_space": "night_shift", "rule_backfire": "night_shift", "petty_revenge": "night_shift"},
+    "bodega": {"entitled_demand": "weird_customer", "shared_space": "weird_customer", "secret_reveal": "weird_customer",
+               "competition": "rival_shop", "rule_backfire": "rival_shop", "petty_revenge": "rival_shop",
+               "taken_belonging": "inventory_mystery", "blame_shift": "inventory_mystery",
+               "credit_theft": "inventory_mystery", "favor_exploitation": "inventory_mystery"},
+}
+
+
+PREMISE_RULES = """
+STORY PREMISE FOR THIS EPISODE (build the whole episode around it): {premise}
+{inspiration}
+Reddit transformation rules (inspiration only):
+- Use only the underlying conflict. Never reuse any Reddit post's wording, usernames, names, places or identifying details.
+- Remap it into this series: our cast, our setting, new objects and details, and our own twist or ending.
+- Keep it advertiser-friendly comedy: no abuse, minors, self-harm, sexual content or real people.
+- The episode must stand on its own as an original story about these characters."""
+
+
+def apply_premise_offline(ep: dict[str, Any], s: dict[str, Any], premise: str, hook: str | None = None) -> dict[str, Any]:
+    """Offline mode: anchor the template episode to the premise (title, hook, opening visual, caption)."""
+    short = premise.strip().rstrip(".")
+    ep["title"] = f"{s['title']}: {short[:60]}"
+    if hook:
+        ep["hook_text"] = hook
+    shots = ep.get("shots", [])
+    if shots:
+        shots[0]["visual"] = f"HOOK, mid-conflict: {short}. " + shots[0].get("visual", "")
+        if len(shots) > 1:
+            shots[1]["visual"] = f"setup of the premise: {short}"
+    ep["caption"] = f"{short}. Who was in the wrong? Comment below 👇"
+    ep["premise"] = premise
+    return ep
+
+
 def generate(series_id: str, formula_id: str | None = None, offline: bool = False, target_s: float = 64.0,
-             seed: int | None = None) -> dict[str, Any]:
+             seed: int | None = None, premise: str | None = None, inspiration_url: str | None = None,
+             hook: str | None = None, inspiration_meta: dict[str, Any] | None = None,
+             conflict_category: str | None = None) -> dict[str, Any]:
     s = get_series(series_id)
     formulas = s["formulas"]
+    if not formula_id and conflict_category:
+        # Premise given: use the formula whose beats fit the conflict best, without advancing the formula cycle.
+        want = CATEGORY_FORMULA.get(s["id"], {}).get(conflict_category)
+        if want and any(f["id"] == want for f in formulas):
+            formula_id = want
     if formula_id:
         formula = next((f for f in formulas if f["id"] == formula_id), None)
     else:
@@ -370,14 +419,25 @@ def generate(series_id: str, formula_id: str | None = None, offline: bool = Fals
     if not offline:
         try:
             prompt = build_prompt(s, formula, trend_words, feedback, recent_titles(series_id))
+            if premise:
+                insp = f"Inspiration note (reference only, do not quote): {inspiration_url}" if inspiration_url else ""
+                prompt += "\n" + PREMISE_RULES.format(premise=premise, inspiration=insp)
+                if hook:
+                    prompt += f"\nSuggested hook text: {hook}"
             ep = extract_json(call_llm(prompt))
             mode = "llm"
         except Exception as e:  # noqa: BLE001
             log.warning("LLM generation unavailable (%s); using offline template", e)
     if ep is None:
         ep = offline_episode(s, formula, target_s, random.Random(seed))
+        if premise:
+            ep = apply_premise_offline(ep, s, premise, hook)
     result = normalize(ep, s, formula["id"])
     result["generation_mode"] = mode
+    result["premise"] = premise
+    result["inspiration_url"] = inspiration_url
+    if inspiration_meta:
+        result["inspiration"] = inspiration_meta
     path = write_json(ROOT / "data" / "scripts" / f"{result['episode_id']}.json", result)
     log.info("script %s (%ss, %s) -> %s", result["episode_id"], result["duration_s"], mode, path)
     return result

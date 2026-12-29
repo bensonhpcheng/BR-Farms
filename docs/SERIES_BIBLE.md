@@ -82,3 +82,19 @@ Slice analysed 568 AI fruit dramas made on its platform (updated Nov 28, 2026). 
 | 55–65s+ | Button, cliffhanger, or loop back to the opening line |
 
 Rotate formulas and vary outcomes. Track which formula and hook type win per series through `data/analytics/idea_weights.json`.
+
+---
+
+## Reddit transformation rules (inspiration only)
+
+Top posts on story subreddits (AmItheAsshole, AITAH, MaliciousCompliance, pettyrevenge, ProRevenge, EntitledPeople, BestofRedditorUpdates, tifu, antiwork) show which conflicts real audiences care about. We use them as **story inspiration**, never as scripts. Reading a post aloud over gameplay is the crowded template format, copying the writer's text is a copyright problem, and it is the reused content YouTube demonetizes.
+
+1. **Abstract the conflict.** Reduce each post to one generic sentence, for example "Someone passes off another person's work as their own and gets praised for it."
+2. **Remap it to our cast.** Move the conflict into one of our three settings with our characters, for example: Mugshot presents Broccolini Buffray's snack-rotation chart as their own idea, until Nanabyte produces the original sticky note.
+3. **Change everything specific.** New names, setting, objects, details and a new twist or ending. Never reuse the post's wording, usernames, names, places, jobs or other identifying details.
+4. **Skip unsafe posts.** No abuse, minors, self-harm, sexual content, violence, tragedy or anything else that is not advertiser-friendly. The scan's safety keyword filter drops these automatically; still check by eye.
+5. **Keep the source URL only as an inspiration note** (`inspiration_url` in the script metadata). Never show it on screen or quote the post in captions.
+6. **Make it ours.** Use the series' catchphrases, running gags and props, and keep each episode's storyline distinct from recent episodes.
+7. **Mix it up.** At least 2 of every 3 daily episodes can be Reddit-inspired; keep some formula-based originals so the series does not depend on one source.
+
+The scan writes picks to `data/trends/reddit_<YYYY-MM-DD>.json`; `python -m brfarms script --from-reddit <file> --pick N` turns a pick into a script.
