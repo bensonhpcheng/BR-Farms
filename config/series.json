@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "rotation": [
     "breakroom",
     "laundromat",
@@ -10,37 +10,81 @@
     {
       "id": "breakroom",
       "title": "The Breakroom",
-      "logline": "Four hybrid coworkers share one office breakroom, one microwave, and zero chill. Every episode is a workplace dispute that spirals.",
+      "logline": "Four coworkers share one office breakroom, one microwave, and zero chill. Every episode is a workplace dispute that spirals.",
       "setting": "A fluorescent-lit office breakroom: humming fridge, passive-aggressive sticky notes, a microwave with a 'DO NOT' sign, a window onto a cubicle farm.",
-      "look": "Glossy 3D cartoon, saturated colors, big expressive eyes, consistent character sheets.",
+      "look": "Real people with natural skin texture, shallow depth of field, cool fluorescent overhead light with soft daylight from the cubicle-farm window, muted office palette with each character's signature colour.",
       "cast": [
         {
-          "name": "Broccolini Buffray",
-          "look": "Broccoli floret head, tiny reading glasses, cardigan, lanyard",
+          "name": "Brooke Linwood",
+          "short_name": "Brooke",
+          "look": "East Asian woman, late 30s, slim, sleek black chin-length bob, thin tortoiseshell reading glasses, sage-green cardigan over a white blouse, grey lanyard, clipboard with colour-coded sticky notes; signature colour sage green",
+          "appearance": {
+            "age_range": "late 30s",
+            "build": "slim, upright posture",
+            "face": "light East Asian skin, oval face, neat arched brows, thin tortoiseshell reading glasses",
+            "hair": "sleek black chin-length bob with a side part",
+            "wardrobe": "sage-green knit cardigan over a white collared blouse, grey lanyard with an office ID badge",
+            "signature_prop": "clipboard with colour-coded sticky notes",
+            "signature_colour": "sage green"
+          },
           "role": "Office manager who enforces breakroom rules nobody agreed to",
           "voice": "brisk, nasal, mid pitch",
-          "catchphrase": "Per breakroom policy..."
+          "catchphrase": "Per breakroom policy...",
+          "reference_sheet": "assets/characters/brooke_linwood_sheet.png"
         },
         {
-          "name": "Mugshot",
-          "look": "Ceramic coffee mug with a raccoon face and a tail made of a spoon",
+          "name": "Marco 'Mug' Rossi",
+          "short_name": "Marco",
+          "look": "Mediterranean man, late 20s, stocky, messy dark-brown curls, olive skin, stubble, mischievous half-smile, coffee-brown oversized hoodie, always holding a chipped brown ceramic coffee mug; signature colour coffee brown",
+          "appearance": {
+            "age_range": "late 20s",
+            "build": "stocky, relaxed slouch",
+            "face": "olive Mediterranean skin, round face, dark stubble, mischievous half-smile, heavy brows",
+            "hair": "messy dark-brown curls",
+            "wardrobe": "coffee-brown oversized hoodie with the sleeves pushed up, dark jeans",
+            "signature_prop": "chipped brown ceramic coffee mug he carries everywhere",
+            "signature_colour": "coffee brown"
+          },
           "role": "Chaos agent who 'borrows' everyone's lunch",
           "voice": "gravelly, fast, mischievous",
-          "catchphrase": "Finders keepers, sippers weepers."
+          "catchphrase": "Finders keepers, sippers weepers.",
+          "reference_sheet": "assets/characters/marco_mug_rossi_sheet.png"
         },
         {
-          "name": "Sir Toasterton",
-          "look": "Chrome toaster in a tiny suit, toast slices pop up as eyebrows",
+          "name": "Sir Reginald 'Toast' Harrington",
+          "short_name": "Reginald",
+          "look": "white British man, mid 50s, tall and lean, silver hair swept back, trimmed silver moustache, theatrical eyebrows, charcoal three-piece suit with a gold pocket square, gold fountain pen; signature colours gold and charcoal",
+          "appearance": {
+            "age_range": "mid 50s",
+            "build": "tall and lean",
+            "face": "fair British skin, long face, neatly trimmed silver moustache, theatrical raised eyebrows",
+            "hair": "silver hair swept back, immaculate",
+            "wardrobe": "charcoal three-piece suit, crisp white shirt, gold silk pocket square, gold tie pin",
+            "signature_prop": "gold fountain pen he gestures with",
+            "signature_colour": "gold and charcoal"
+          },
           "role": "Dramatic senior employee, narrates everything like a soap opera",
           "voice": "deep, theatrical British",
-          "catchphrase": "This is... unprecedented."
+          "catchphrase": "This is... unprecedented.",
+          "reference_sheet": "assets/characters/sir_reginald_toast_harrington_sheet.png"
         },
         {
-          "name": "Nanabyte",
-          "look": "Banana with a laptop sticker on its peel, headset",
+          "name": "Nina 'Nano' Bautista",
+          "short_name": "Nina",
+          "look": "Filipina woman, early 20s, petite, long straight black hair in a low ponytail, warm tan skin, calm deadpan expression, butter-yellow hoodie, white over-ear headset around her neck, sticker-covered laptop; signature colour butter yellow",
+          "appearance": {
+            "age_range": "early 20s",
+            "build": "petite",
+            "face": "warm tan Filipino skin, round face, calm deadpan expression, small stud earrings",
+            "hair": "long straight black hair in a low ponytail",
+            "wardrobe": "butter-yellow hoodie, white over-ear headset around her neck",
+            "signature_prop": "sticker-covered laptop",
+            "signature_colour": "butter yellow"
+          },
           "role": "Intern who knows everything and says nothing until the twist",
           "voice": "soft, deadpan, young",
-          "catchphrase": "I have the receipts."
+          "catchphrase": "I have the receipts.",
+          "reference_sheet": "assets/characters/nina_nano_bautista_sheet.png"
         }
       ],
       "formulas": [
@@ -50,7 +94,7 @@
             "Someone's labeled lunch vanishes",
             "Accusations fly",
             "Fake evidence planted",
-            "Nanabyte reveals footage",
+            "Nina reveals footage",
             "Culprit twist + catchphrase button"
           ]
         },
@@ -58,10 +102,10 @@
           "id": "microwave_war",
           "beats": [
             "Fish reheated in the microwave",
-            "Broccolini posts a new rule",
-            "Mugshot breaks it on purpose",
+            "Brooke posts a new rule",
+            "Marco breaks it on purpose",
             "Escalation to a breakroom tribunal",
-            "Rule backfires on Broccolini"
+            "Rule backfires on Brooke"
           ]
         },
         {
@@ -69,7 +113,7 @@
           "beats": [
             "Reviews announced",
             "Each coworker brags",
-            "Sir Toasterton dramatizes",
+            "Reginald dramatizes",
             "Scores swapped",
             "Intern wins, cliffhanger for next quarter"
           ]
@@ -80,43 +124,88 @@
         "#brainrot",
         "#aianimation",
         "#officememes",
-        "#cartooncomedy"
-      ]
+        "#aisitcom"
+      ],
+      "lighting": "cool fluorescent overhead light with soft daylight from the cubicle-farm window"
     },
     {
       "id": "laundromat",
       "title": "Spin Cycle City",
-      "logline": "A 24-hour laundromat run by sock, lint and detergent hybrids, where every lost sock has a story and the night shift gets weird.",
+      "logline": "A 24-hour laundromat and its night crew, where every lost sock has a story and the night shift gets weird.",
       "setting": "Neon-lit laundromat at night: rows of spinning machines, a lost-and-found bin that is basically a portal, a claw machine, rain on the window.",
-      "look": "Soft 3D cartoon with neon rim light; spinning drums as constant background motion.",
+      "look": "Real people with natural skin texture, night-time neon rim light in pink and cyan, practical fluorescent machine lights, spinning drums as constant background motion, rain on the window.",
       "cast": [
         {
-          "name": "Sudsy",
-          "look": "Soap bubble creature with a detergent-bottle hat and tiny arms",
+          "name": "Sadie 'Suds' Kapoor",
+          "short_name": "Sadie",
+          "look": "South Asian woman, early 30s, curvy, long wavy black hair in a high ponytail with a mint scrunchie, medium-brown skin, bright wide smile, mint-green polo, sky-blue apron with a small bubble print, clear spray bottle of detergent; signature colour mint green",
+          "appearance": {
+            "age_range": "early 30s",
+            "build": "curvy, bouncy energy",
+            "face": "medium-brown South Asian skin, heart-shaped face, bright wide smile, winged eyeliner",
+            "hair": "long wavy black hair in a high ponytail with a mint scrunchie",
+            "wardrobe": "mint-green polo shirt, sky-blue apron with a small bubble print",
+            "signature_prop": "clear spray bottle of detergent",
+            "signature_colour": "mint green"
+          },
           "role": "Owner, relentlessly cheerful, hides the laundromat's secrets",
           "voice": "bubbly, high, sing-song",
-          "catchphrase": "Fresh start, fresh spin!"
+          "catchphrase": "Fresh start, fresh spin!",
+          "reference_sheet": "assets/characters/sadie_suds_kapoor_sheet.png"
         },
         {
-          "name": "Lint Larry",
-          "look": "Ball of lint with googly eyes and dryer-sheet cape",
+          "name": "Larry 'Lint' Novak",
+          "short_name": "Larry",
+          "look": "white man, early 40s, lanky and slightly hunched, messy ash-brown hair sticking up, pale skin, wary wide eyes, patchy stubble, lint-grey zip hoodie covered in fuzz, clutching a crumpled dryer sheet; signature colour lint grey",
+          "appearance": {
+            "age_range": "early 40s",
+            "build": "lanky, slightly hunched",
+            "face": "pale white skin, narrow face, wary wide eyes, patchy stubble",
+            "hair": "messy ash-brown hair sticking up",
+            "wardrobe": "lint-grey zip hoodie covered in fuzz, dryer-sheet-pale scarf",
+            "signature_prop": "crumpled dryer sheet he clutches",
+            "signature_colour": "lint grey"
+          },
           "role": "Conspiracy theorist who lives in the dryer vent",
           "voice": "whispery, paranoid",
-          "catchphrase": "The vent knows."
+          "catchphrase": "The vent knows.",
+          "reference_sheet": "assets/characters/larry_lint_novak_sheet.png"
         },
         {
-          "name": "Socktopus",
-          "look": "Octopus made of mismatched socks, each tentacle a different pattern",
+          "name": "Omar 'Socks' Haddad",
+          "short_name": "Omar",
+          "look": "Middle Eastern man, mid 30s, medium build, short black hair slicked back, olive skin, short dark beard, calm half-lidded stare, deep-plum trench coat over a black turtleneck, mismatched striped socks, manila case-file folder; signature colour deep plum",
+          "appearance": {
+            "age_range": "mid 30s",
+            "build": "medium, relaxed",
+            "face": "olive Middle Eastern skin, angular face, short dark beard, calm half-lidded noir stare",
+            "hair": "short black hair slicked back",
+            "wardrobe": "deep-plum trench coat over a black turtleneck, deliberately mismatched striped socks",
+            "signature_prop": "manila case-file folder",
+            "signature_colour": "deep plum"
+          },
           "role": "Lost-and-found detective",
           "voice": "cool, slow, noir",
-          "catchphrase": "Every sock has a pair. Eventually."
+          "catchphrase": "Every sock has a pair. Eventually.",
+          "reference_sheet": "assets/characters/omar_socks_haddad_sheet.png"
         },
         {
-          "name": "Quarterzilla",
-          "look": "Giant coin with tiny legs and a crown",
+          "name": "Quincy 'Quarter' Biggs",
+          "short_name": "Quincy",
+          "look": "Black man, late 50s, broad and imposing, shaved head, deep-brown skin, square jaw, thick grey eyebrows, mustard-gold bomber jacket over a black shirt, thick gold chain, roll of quarters; signature colour mustard gold",
+          "appearance": {
+            "age_range": "late 50s",
+            "build": "broad and imposing",
+            "face": "deep-brown Black skin, square jaw, thick grey eyebrows, booming open-mouthed expressions",
+            "hair": "shaved head",
+            "wardrobe": "mustard-gold bomber jacket over a black shirt, thick gold chain",
+            "signature_prop": "roll of quarters he taps on the counter",
+            "signature_colour": "mustard gold"
+          },
           "role": "Demands payment for everything, secretly lonely",
           "voice": "booming, dramatic",
-          "catchphrase": "Insert. Coin. NOW."
+          "catchphrase": "Insert. Coin. NOW.",
+          "reference_sheet": "assets/characters/quincy_quarter_biggs_sheet.png"
         }
       ],
       "formulas": [
@@ -124,8 +213,8 @@
           "id": "lost_sock_case",
           "beats": [
             "Customer reports a missing sock",
-            "Socktopus investigates",
-            "Lint Larry blames the vent",
+            "Omar investigates",
+            "Larry blames the vent",
             "Red herring in the claw machine",
             "Sock found in unexpected place, pair reunited"
           ]
@@ -133,9 +222,9 @@
         {
           "id": "night_shift",
           "beats": [
-            "Sudsy leaves the night shift alone",
+            "Sadie leaves the night shift alone",
             "Machines start acting strange",
-            "Quarterzilla demands coins",
+            "Quincy demands coins",
             "Chaos escalates",
             "Reveal + cliffhanger"
           ]
@@ -156,43 +245,107 @@
         "#brainrot",
         "#aianimation",
         "#oddlysatisfying",
-        "#cartooncomedy"
+        "#aisitcom"
+      ],
+      "lighting": "night-time neon rim light in pink and cyan plus practical fluorescent machine lights, rain on the window",
+      "guests": [
+        {
+          "name": "Percy 'Pom-Pom' Bell",
+          "short_name": "Percy",
+          "look": "white man, early 40s, short and round, fair freckled skin, sandy-blond hair under a cream knit beanie with a big fluffy pom-pom, pouty entitled frown, beige puffer jacket, tiny shrunken sweater; signature colour cream",
+          "appearance": {
+            "age_range": "early 40s",
+            "build": "short and round",
+            "face": "fair freckled skin, round face, pouty entitled frown",
+            "hair": "sandy-blond hair under his hat",
+            "wardrobe": "cream knit beanie with a big fluffy pom-pom, beige puffer jacket",
+            "signature_prop": "tiny shrunken sweater",
+            "signature_colour": "cream"
+          },
+          "role": "One-off guest customer (recurring-guest candidate): entitled regular who demands free washes until his sweater 'un-shrinks'",
+          "voice": "whiny, entitled",
+          "reference_sheet": "assets/characters/percy_pom_pom_bell_sheet.png"
+        }
       ]
     },
     {
       "id": "bodega",
       "title": "Bodega After Dark",
-      "logline": "A corner-store crew of snack and appliance hybrids handles bizarre late-night customers, rival shops, and the eternal question of who ate the inventory.",
+      "logline": "A corner-store night crew handles bizarre late-night customers, rival shops, and the eternal question of who ate the inventory.",
       "setting": "A cramped city bodega at night: buzzing deli case, lottery tickets, a cat-shaped security camera, rain and streetlights outside.",
-      "look": "Bold 3D cartoon, warm interior vs cool street light, quick whip pans.",
+      "look": "Real people with natural skin texture, warm tungsten interior light against cool blue streetlights and rain outside, quick whip pans.",
       "cast": [
         {
-          "name": "Deli Donut",
-          "look": "Glazed donut with a deli apron and a tiny mustache",
+          "name": "Donnie 'Deli' Marone",
+          "short_name": "Donnie",
+          "look": "Italian-American man, early 50s, heavyset, balding with short grey hair at the sides, tan skin, thick dark moustache, tired warm eyes, maroon T-shirt under a white deli apron, deli slicer knife; signature colour maroon",
+          "appearance": {
+            "age_range": "early 50s",
+            "build": "heavyset",
+            "face": "tan Italian-American skin, round face, thick dark moustache, tired warm eyes",
+            "hair": "balding, short grey hair at the sides",
+            "wardrobe": "maroon T-shirt under a white deli apron with a pencil behind one ear",
+            "signature_prop": "deli slicer knife",
+            "signature_colour": "maroon"
+          },
           "role": "Owner, protective of the store, terrible at math",
           "voice": "warm, tired, Brooklyn-ish",
-          "catchphrase": "That's gonna cost extra."
+          "catchphrase": "That's gonna cost extra.",
+          "reference_sheet": "assets/characters/donnie_deli_marone_sheet.png"
         },
         {
-          "name": "Chill-E",
-          "look": "Mini fridge with frosty eyebrows and wheels",
+          "name": "Eli 'Chill' Park",
+          "short_name": "Eli",
+          "look": "Korean man, late 20s, slim, platinum-blond undercut, light skin, sharp jawline, cool deadpan stare, ice-blue puffer vest over a black T-shirt, frosted can of soda; signature colour ice blue",
+          "appearance": {
+            "age_range": "late 20s",
+            "build": "slim",
+            "face": "light Korean skin, sharp jawline, cool deadpan stare",
+            "hair": "platinum-blond undercut",
+            "wardrobe": "ice-blue puffer vest over a black T-shirt",
+            "signature_prop": "frosted can of soda",
+            "signature_colour": "ice blue"
+          },
           "role": "Keeps drinks cold and gossip colder",
           "voice": "cool, slow, deadpan",
-          "catchphrase": "Stay frosty."
+          "catchphrase": "Stay frosty.",
+          "reference_sheet": "assets/characters/eli_chill_park_sheet.png"
         },
         {
-          "name": "Pretzel Pretzella",
-          "look": "Pretzel twisted into a dramatic pose, hoop earrings",
+          "name": "Priscilla 'Pretzel' Perez",
+          "short_name": "Priscilla",
+          "look": "Afro-Latina woman, late 20s, athletic, big voluminous natural curls, deep-brown skin, high cheekbones, bold red lipstick, large gold hoop earrings, hot-pink bomber jacket over a black top, salted pretzel; signature colour hot pink",
+          "appearance": {
+            "age_range": "late 20s",
+            "build": "athletic",
+            "face": "deep-brown Afro-Latina skin, high cheekbones, bold red lipstick, dramatic eye rolls",
+            "hair": "big voluminous natural curls",
+            "wardrobe": "hot-pink bomber jacket over a black top, large gold hoop earrings",
+            "signature_prop": "salted pretzel she waves for emphasis",
+            "signature_colour": "hot pink"
+          },
           "role": "Drama queen stock clerk",
           "voice": "sassy, fast",
-          "catchphrase": "I'm twisted, not stupid."
+          "catchphrase": "I'm twisted, not stupid.",
+          "reference_sheet": "assets/characters/priscilla_pretzel_perez_sheet.png"
         },
         {
-          "name": "Scanner Sam",
-          "look": "Barcode scanner with a single glowing eye and little legs",
+          "name": "Sam 'Scanner' Reyes",
+          "short_name": "Sam",
+          "look": "Filipino man, early 30s, average build, short black hair with a neat side part, light-brown skin, black-rimmed glasses, flat unimpressed expression, red polo shirt with a name tag, handheld barcode scanner; signature colour red",
+          "appearance": {
+            "age_range": "early 30s",
+            "build": "average",
+            "face": "light-brown Filipino skin, rectangular face, black-rimmed glasses, flat unimpressed expression",
+            "hair": "short black hair with a neat side part",
+            "wardrobe": "red polo shirt with a small name tag",
+            "signature_prop": "handheld barcode scanner",
+            "signature_colour": "red"
+          },
           "role": "Knows the price of everything, including secrets",
           "voice": "robotic beep-accented",
-          "catchphrase": "Beep. Price check on that lie."
+          "catchphrase": "Beep. Price check on that lie.",
+          "reference_sheet": "assets/characters/sam_scanner_reyes_sheet.png"
         }
       ],
       "formulas": [
@@ -211,7 +364,7 @@
           "beats": [
             "New shop opens across the street",
             "Sales drop",
-            "Pretzella plans revenge promo",
+            "Priscilla plans revenge promo",
             "Plan goes wrong",
             "Rivals team up, cliffhanger"
           ]
@@ -220,7 +373,7 @@
           "id": "inventory_mystery",
           "beats": [
             "Snacks missing from shelf",
-            "Scanner Sam audits",
+            "Sam audits",
             "Each suspect has an alibi",
             "Security footage twist",
             "Culprit reveal + button"
@@ -231,9 +384,12 @@
         "#bodegaafterdark",
         "#brainrot",
         "#aianimation",
-        "#cartooncomedy",
+        "#aisitcom",
         "#nightshift"
-      ]
+      ],
+      "lighting": "warm tungsten interior light against cool blue streetlights and rain outside"
     }
-  ]
+  ],
+  "cast_note": "Decision Dec 29, 2026: the casts are photorealistic AI humans with human names (previously hybrid food/object/animal cartoon characters; see the 'Renamed from' table in docs/SERIES_BIBLE.md). All episodes need AI disclosure on every platform (ai_disclosure: true).",
+  "ai_disclosure": true
 }

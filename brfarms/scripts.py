@@ -22,13 +22,13 @@ from .common import ROOT, load_env, log, now_et, read_json, slugify, write_json
 
 WORDS_PER_SEC = 2.7  # ~160 wpm conversational TTS; used to size lines to shot length
 
-PROMPT_TEMPLATE = """You are the head writer of an original animated short-form sitcom for TikTok, YouTube Shorts and Instagram Reels.
+PROMPT_TEMPLATE = """You are the head writer of an original photorealistic short-form sitcom with a recurring cast of fictional AI-generated human characters for TikTok, YouTube Shorts and Instagram Reels.
 
 SERIES: {series_title}
 LOGLINE: {logline}
 SETTING: {setting}
 LOOK: {look}
-CAST (keep names, looks, voices and catchphrases EXACTLY consistent):
+CAST (photorealistic fictional humans; keep names, looks, voices and catchphrases EXACTLY consistent; never make a character resemble a real person or celebrity):
 {cast}
 
 EPISODE FORMULA "{formula_id}": {beats}
@@ -99,11 +99,45 @@ def get_series(series_id: str) -> dict[str, Any]:
     raise KeyError(f"unknown series '{series_id}'. Known: {[s['id'] for s in load_series()]}")
 
 
+def series_people(s: dict[str, Any]) -> list[dict[str, Any]]:
+    """Regular cast plus any recurring/one-off guests defined for the series."""
+    return list(s.get("cast", [])) + list(s.get("guests", []) or [])
+
+
 def _cast_block(s: dict[str, Any]) -> str:
-    return "\n".join(
+    lines = [
         f"- {c['name']}: {c['look']}. Role: {c['role']}. Voice: {c['voice']}. Catchphrase: \"{c['catchphrase']}\""
         for c in s["cast"]
-    )
+    ]
+    for g in s.get("guests", []) or []:
+        lines.append(f"- GUEST {g['name']}: {g['look']}. Role: {g.get('role', 'guest')}. Use only when the premise needs a guest.")
+    return "\n".join(lines)
+
+
+def canonical_speaker(spk: str, s: dict[str, Any]) -> str | None:
+    """Map a speaker label (full name, short first name, nickname, straight or curly quotes) to the canonical cast name."""
+    def norm(x: str) -> str:
+        return re.sub(r"\s+", " ", x.replace("\u2019", "'").replace('"', "'")).strip().lower()
+
+    want = norm(str(spk or ""))
+    if not want:
+        return None
+    if want == "narrator":
+        return "NARRATOR"
+    people = series_people(s)
+    for c in people:
+        if norm(c["name"]) == want:
+            return c["name"]
+    for c in people:
+        plain = c["name"].replace("\u2019", "'")
+        aliases = {norm(c.get("short_name") or plain.split()[0]), norm(plain.split()[0])}
+        nicks = {norm(n) for n in re.findall(r"'([^']+)'", plain)}
+        aliases |= nicks
+        if plain.lower().startswith("sir "):
+            aliases |= {f"sir {n}" for n in nicks} | {"sir " + norm(plain.split()[1])}
+        if want in aliases:
+            return c["name"]
+    return None
 
 
 def build_prompt(s: dict[str, Any], formula: dict[str, Any], trends: list[str], feedback: str,
@@ -125,7 +159,7 @@ def call_llm(prompt: str) -> str:
     model = os.getenv("LLM_MODEL", "gpt-4o-mini")
     body = json.dumps({
         "model": model,
-        "messages": [{"role": "system", "content": "You write viral original animated shorts. Output strict JSON."},
+        "messages": [{"role": "system", "content": "You write viral original photorealistic short-form sitcom episodes. Output strict JSON."},
                      {"role": "user", "content": prompt}],
         "temperature": 0.9,
     }).encode()
@@ -287,14 +321,11 @@ def offline_episode(s: dict[str, Any], formula: dict[str, Any], target_s: float,
 # ---------------------------------------------------------------- normalization / validation
 def normalize(ep: dict[str, Any], s: dict[str, Any], formula_id: str, min_s: float = 60.0,
               max_s: float = 90.0) -> dict[str, Any]:
-    names = {c["name"] for c in s["cast"]} | {"NARRATOR"}
     shots = []
     for sh in ep.get("shots", []):
         dur = float(sh.get("duration", 2.0) or 2.0)
         dur = min(2.5, max(1.5, dur))
-        spk = sh.get("speaker", "NARRATOR")
-        if spk not in names:
-            spk = "NARRATOR"
+        spk = canonical_speaker(sh.get("speaker", "NARRATOR"), s) or "NARRATOR"
         shots.append({
             "speaker": spk,
             "line": str(sh.get("line", "")).strip(),
@@ -328,6 +359,9 @@ def normalize(ep: dict[str, Any], s: dict[str, Any], formula_id: str, min_s: flo
         "ending": ep.get("ending", "button"),
         "caption": ep.get("caption", ""),
         "hashtags": ep.get("hashtags", s.get("hashtags", [])),
+        # Photorealistic AI humans: every episode must carry the platform AI labels (see docs/WORKFLOW.md, AI disclosure).
+        "ai_disclosure": True,
+        "ai_disclosure_note": AI_DISCLOSURE_NOTE,
         "shots": shots,
         "duration_s": total,
         "warnings": warnings,
@@ -344,6 +378,13 @@ def recent_titles(series_id: str) -> list[str]:
             if j.get("title"):
                 out.append(j["title"])
     return out
+
+
+AI_DISCLOSURE_NOTE = (
+    "Photorealistic AI-generated humans. Before posting: TikTok - turn on the AI-generated content setting "
+    "('creator labeled as AI-generated'); YouTube - set 'AI use' to Yes (altered or synthetic content disclosure); "
+    "Instagram - turn on the AI label (AI info) and keep the account's 'AI-generated profile' label on."
+)
 
 
 # Conflict category (from the Reddit scan) -> the series formula whose beats fit it best.
@@ -368,7 +409,7 @@ STORY PREMISE FOR THIS EPISODE (build the whole episode around it): {premise}
 Reddit transformation rules (inspiration only):
 - Use only the underlying conflict. Never reuse any Reddit post's wording, usernames, names, places or identifying details.
 - Remap it into this series: our cast, our setting, new objects and details, and our own twist or ending.
-- Keep it advertiser-friendly comedy: no abuse, minors, self-harm, sexual content or real people.
+- Keep it advertiser-friendly comedy: no abuse, minors, self-harm, sexual content or real people. The cast are fictional photorealistic humans; never write a real person or celebrity into the story.
 - The episode must stand on its own as an original story about these characters."""
 
 

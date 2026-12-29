@@ -130,6 +130,8 @@ python -m brfarms storyboard --script data/scripts/<id>.json
 
 Series: `breakroom` (The Breakroom), `laundromat` (Spin Cycle City), `bodega` (Bodega After Dark).
 
+**Cast decision (Dec 29, 2026):** all three casts are now **photorealistic AI humans with human names** (for example Brooke Linwood, Marco 'Mug' Rossi, Omar 'Socks' Haddad, Donnie 'Deli' Marone). Sets, rotation, roles, personalities and catchphrases are unchanged. Storyboard image prompts ask for photorealistic cinematic 9:16 stills and reference `assets/characters/<slug>_sheet.png`; sheet prompts are in [docs/SERIES_BIBLE.md](docs/SERIES_BIBLE.md#character-reference-sheet-prompts). Every episode must be labelled as AI on TikTok, YouTube and Instagram; scripts, storyboards, manifests and posting sheets carry `ai_disclosure: true`. See [AI disclosure in docs/WORKFLOW.md](docs/WORKFLOW.md#ai-disclosure-photorealistic-ai-humans).
+
 **Decision (Dec 28, 2026):** launch all three series in rotation (`"rotation"` in `config/series.json`). `python -m brfarms script --count 3` or `python -m brfarms batch --count 3` produces the next episodes in rotation order. **Voice:** free Microsoft Edge TTS is the default (`pip install -r requirements-2026.txt`). Per-character Edge voices are in `config/voices.example.json`.
 
 ## Docs

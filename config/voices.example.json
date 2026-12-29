@@ -1,5 +1,5 @@
 {
-  "_comment": "Edge neural voices chosen Dec 28, 2026 from `edge-tts --list-voices`, matched to each character's voice notes in config/series.json. rate/pitch are edge-tts prosody tweaks. Copy to config/voices.json to customize.",
+  "_comment": "Edge neural voices chosen Dec 28, 2026 from `edge-tts --list-voices`, matched to each character's voice notes in config/series.json. rate/pitch are edge-tts prosody tweaks. Copy to config/voices.json to customize. Dec 29, 2026: keys renamed to the photorealistic human cast (same Edge voice, rate and pitch as before; no swaps). Guest Percy 'Pom-Pom' Bell uses the narrator voice.",
   "edge": {
     "NARRATOR": {
       "voice": "en-US-AndrewNeural",
@@ -7,99 +7,105 @@
       "pitch": "+0Hz",
       "notes": "neutral, warm narrator"
     },
-    "Broccolini Buffray": {
+    "Brooke Linwood": {
       "voice": "en-US-AriaNeural",
       "rate": "+12%",
       "pitch": "+6Hz",
       "notes": "brisk, nasal, mid pitch"
     },
-    "Mugshot": {
+    "Marco 'Mug' Rossi": {
       "voice": "en-US-RogerNeural",
       "rate": "+18%",
       "pitch": "-8Hz",
       "notes": "gravelly, fast, mischievous"
     },
-    "Sir Toasterton": {
+    "Sir Reginald 'Toast' Harrington": {
       "voice": "en-GB-OliverNeural",
       "rate": "-8%",
       "pitch": "-14Hz",
       "notes": "deep, theatrical British"
     },
-    "Nanabyte": {
+    "Nina 'Nano' Bautista": {
       "voice": "en-US-AnaNeural",
       "rate": "-4%",
       "pitch": "+0Hz",
       "notes": "soft, deadpan, young"
     },
-    "Sudsy": {
+    "Sadie 'Suds' Kapoor": {
       "voice": "en-US-EmmaNeural",
       "rate": "+10%",
       "pitch": "+16Hz",
       "notes": "bubbly, high, sing-song"
     },
-    "Lint Larry": {
+    "Larry 'Lint' Novak": {
       "voice": "en-US-SteffanNeural",
       "rate": "-6%",
       "pitch": "+8Hz",
       "notes": "whispery, paranoid"
     },
-    "Socktopus": {
+    "Omar 'Socks' Haddad": {
       "voice": "en-AU-WilliamMultilingualNeural",
       "rate": "-14%",
       "pitch": "-10Hz",
       "notes": "cool, slow, noir"
     },
-    "Quarterzilla": {
+    "Quincy 'Quarter' Biggs": {
       "voice": "en-US-ChristopherNeural",
       "rate": "-6%",
       "pitch": "-20Hz",
       "notes": "booming, dramatic"
     },
-    "Deli Donut": {
+    "Donnie 'Deli' Marone": {
       "voice": "en-US-BrianNeural",
       "rate": "-8%",
       "pitch": "-4Hz",
       "notes": "warm, tired, Brooklyn-ish"
     },
-    "Chill-E": {
+    "Eli 'Chill' Park": {
       "voice": "en-CA-LiamNeural",
       "rate": "-12%",
       "pitch": "-2Hz",
       "notes": "cool, slow, deadpan"
     },
-    "Pretzel Pretzella": {
+    "Priscilla 'Pretzel' Perez": {
       "voice": "en-US-JennyNeural",
       "rate": "+16%",
       "pitch": "+4Hz",
       "notes": "sassy, fast"
     },
-    "Scanner Sam": {
+    "Sam 'Scanner' Reyes": {
       "voice": "en-US-EricNeural",
       "rate": "-2%",
       "pitch": "-16Hz",
       "notes": "robotic beep-accented"
+    },
+    "Percy 'Pom-Pom' Bell": {
+      "voice": "en-US-AndrewNeural",
+      "rate": "+6%",
+      "pitch": "+4Hz",
+      "notes": "guest customer, whiny, entitled (narrator voice, slightly raised)"
     }
   },
   "elevenlabs": {
     "NARRATOR": "ELEVENLABS_VOICE_ID_NARRATOR",
-    "Broccolini Buffray": "VOICE_ID",
-    "Mugshot": "VOICE_ID",
-    "Sir Toasterton": "VOICE_ID",
-    "Nanabyte": "VOICE_ID"
+    "Brooke Linwood": "VOICE_ID",
+    "Marco 'Mug' Rossi": "VOICE_ID",
+    "Sir Reginald 'Toast' Harrington": "VOICE_ID",
+    "Nina 'Nano' Bautista": "VOICE_ID"
   },
   "openai": {
     "NARRATOR": "alloy",
-    "Broccolini Buffray": "nova",
-    "Mugshot": "onyx",
-    "Sir Toasterton": "fable",
-    "Nanabyte": "shimmer",
-    "Sudsy": "shimmer",
-    "Lint Larry": "onyx",
-    "Socktopus": "echo",
-    "Quarterzilla": "fable",
-    "Deli Donut": "onyx",
-    "Chill-E": "echo",
-    "Pretzel Pretzella": "nova",
-    "Scanner Sam": "alloy"
+    "Brooke Linwood": "nova",
+    "Marco 'Mug' Rossi": "onyx",
+    "Sir Reginald 'Toast' Harrington": "fable",
+    "Nina 'Nano' Bautista": "shimmer",
+    "Sadie 'Suds' Kapoor": "shimmer",
+    "Larry 'Lint' Novak": "onyx",
+    "Omar 'Socks' Haddad": "echo",
+    "Quincy 'Quarter' Biggs": "fable",
+    "Donnie 'Deli' Marone": "onyx",
+    "Eli 'Chill' Park": "echo",
+    "Priscilla 'Pretzel' Perez": "nova",
+    "Sam 'Scanner' Reyes": "alloy"
   }
 }

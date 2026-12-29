@@ -8,8 +8,9 @@ Rules:
   * shot 1 is the 2-second hook shot
   * up to 5 shots are marked as optional video clips (hook, escalation, twist, ending); the rest are
     stills with slow zooms / pans (Ken Burns) and quick cuts
-  * image prompts target Gemini Nano Banana ("nano banana" image models) at 9:16 and reference the
-    character sheets assets/characters/<character>_sheet.png for consistency
+  * image prompts target Gemini Nano Banana ("nano banana" image models) at 9:16, ask for a
+    photorealistic cinematic look with natural lighting for the set, and reference the character
+    sheets assets/characters/<character>_sheet.png for consistency (fictional people only)
   * output image paths are assets/scenes/<episode_id>/shot_XX.png, 0-based like compose expects
     (the first shot is shot_00.png)
 """
@@ -21,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from .common import ROOT, log, now_et, read_json, slugify, write_json
-from .scripts import get_series
+from .scripts import get_series, series_people
 
 MIN_CUT, MAX_CUT = 1.5, 2.5
 TARGET_SHOTS = 25
@@ -50,15 +51,37 @@ def sheet_path(name: str) -> str:
     return f"assets/characters/{character_slug(name)}_sheet.png"
 
 
+def _aliases(c: dict[str, Any]) -> list[str]:
+    """Full name, short first name and quoted nickname(s), e.g. Marco 'Mug' Rossi -> marco 'mug' rossi, marco, mug."""
+    plain = c["name"].replace("\u2019", "'")
+    out = [plain.lower()]
+    short = (c.get("short_name") or plain.split()[0]).lower()
+    first = plain.split()[0].lower()
+    nicks = [n.lower() for n in re.findall(r"'([^']+)'", plain)]
+    extra = [short, first, *nicks]
+    if plain.lower().startswith("sir "):
+        extra += [f"sir {n}" for n in nicks] + ["sir " + plain.split()[1].lower()]
+    for a in extra:
+        if len(a) > 2 and a not in out and a != "sir":
+            out.append(a)
+    return out
+
+
 def _mentioned(text: str, cast: list[dict[str, Any]]) -> list[str]:
-    low = text.lower()
+    low = text.replace("\u2019", "'").lower()
     out = []
     for c in cast:
-        name = c["name"]
-        first = name.split()[0]
-        if name.lower() in low or (len(first) > 3 and re.search(rf"\b{re.escape(first.lower())}\b", low)):
-            out.append(name)
+        if any(re.search(rf"(?<![\w]){re.escape(a)}(?![\w])", low) for a in _aliases(c)):
+            out.append(c["name"])
     return out
+
+
+def _canon(speaker: str, people: list[dict[str, Any]]) -> str:
+    sp = (speaker or "").replace("\u2019", "'").strip().lower()
+    for c in people:
+        if sp in _aliases(c):
+            return c["name"]
+    return speaker
 
 
 def _beat_for(i: int, n: int) -> str:
@@ -138,7 +161,7 @@ def _clip_indices(beats: list[str], n: int) -> set[int]:
 
 def build(script: dict[str, Any]) -> dict[str, Any]:
     series = get_series(script["series"])
-    cast = series["cast"]
+    cast = series_people(series)  # regular cast plus guests
     names = [c["name"] for c in cast]
     looks = {c["name"]: c.get("look", "") for c in cast}
     ep_id = script["episode_id"]
@@ -155,7 +178,7 @@ def build(script: dict[str, Any]) -> dict[str, Any]:
     t = 0.0
     prev_speaker = None
     for i, (s, d) in enumerate(zip(shots, durs)):
-        speaker = s.get("speaker") or ""
+        speaker = _canon(s.get("speaker") or "", cast)
         chars = []
         if speaker in names:
             chars.append(speaker)
@@ -180,12 +203,19 @@ def build(script: dict[str, Any]) -> dict[str, Any]:
             framing = FRAMINGS[i % len(FRAMINGS)]
         motion = MOTIONS[i % len(MOTIONS)]
         action = s.get("visual") or "characters react"
-        refs = "; ".join(f"{c} (reference: {sheet_path(c)})" for c in chars)
+        by_name = {c["name"]: c for c in cast}
+        refs = "; ".join(
+            f"{c}: {by_name[c].get('look', '')} (reference sheet: {by_name[c].get('reference_sheet') or sheet_path(c)})"
+            for c in chars)
+        lighting = series.get("lighting") or "natural, motivated lighting for the set"
         prompt = (
-            f"Vertical 9:16 image. {look} Setting: {setting} "
-            f"Characters, keep each exactly consistent with its character sheet: {refs}. "
+            f"Photorealistic cinematic vertical 9:16 still, shot on a cinema camera, natural skin texture, shallow depth of field. "
+            f"{look} Setting: {setting} Lighting: {lighting}. "
+            f"Characters (fictional people, no resemblance to any real person or celebrity), keep each face, hair and outfit "
+            f"exactly consistent with their reference sheet: {refs}. "
             f"Framing: {framing}. Action: {action}. "
-            f"Expressive faces, clear silhouettes, leave empty space in the middle band for large captions, no text in the image."
+            f"Expressive, natural performances, clear silhouettes, leave empty space in the middle band for large captions, "
+            f"no text, logos or watermarks in the image."
         )
         is_clip = i in clips
         board_shots.append({
@@ -206,7 +236,7 @@ def build(script: dict[str, Any]) -> dict[str, Any]:
             "cutaway": bool(s.get("_cutaway")),
             "video_clip_optional": is_clip,
             "image_prompt": prompt,
-            "video_prompt": (f"Animate this still: {action}. Subtle character motion, {motion}, keep design identical, 9:16, about {d}s.") if is_clip else None,
+            "video_prompt": (f"Animate this photorealistic still: {action}. Natural human motion and expressions, {motion}, keep every face, outfit and the lighting identical, 9:16, about {d}s.") if is_clip else None,
             "output_path": f"assets/scenes/{ep_id}/shot_{i:02d}.png",
             "clip_output_path": f"assets/scenes/{ep_id}/shot_{i:02d}.mp4" if is_clip else None,
         })
@@ -226,6 +256,7 @@ def build(script: dict[str, Any]) -> dict[str, Any]:
         "hook_text": script.get("hook_text", ""),
         "premise": script.get("premise"),
         "inspiration_url": script.get("inspiration_url"),
+        "ai_disclosure": True,
         "image_model": "Gemini Nano Banana (gemini image models), 9:16",
         "aspect_ratio": "9:16",
         "shots_count": n,
@@ -268,7 +299,14 @@ def _md(board: dict[str, Any]) -> str:
             f"| {num} | {s['start_s']}s | {s['duration']}s | {s['beat']} | {esc(', '.join(s['characters']))} | {esc(s['set'])} | "
             f"{esc(s['framing'])}; {esc(s['motion'])} | {esc(s['action'])} | {esc(cap)} | "
             f"{'optional clip' if s['video_clip_optional'] else 'still'} | `{s['output_path']}` |")
-    lines += ["", "## Image prompts (Gemini Nano Banana, 9:16)", ""]
+    lines.append("- AI disclosure: required on every platform (photorealistic AI humans). TikTok AI-generated content label, YouTube 'AI use' = Yes, Instagram AI label.")
+    sheets = []
+    for s in board["shots"]:
+        for c in s["character_sheets"]:
+            if c not in sheets:
+                sheets.append(c)
+    lines.append(f"- Character reference sheets to attach: {', '.join(f'`{c}`' for c in sheets)}")
+    lines += ["", "## Image prompts (Gemini Nano Banana, photorealistic, 9:16)", ""]
     for s in board["shots"]:
         tag = " (HOOK, first 2s)" if s["hook_shot"] else ""
         lines.append(f"### Shot {s['shot']}{tag} -> `{s['output_path']}`")
@@ -280,7 +318,7 @@ def _md(board: dict[str, Any]) -> str:
         lines.append("")
     lines += [
         "## Notes",
-        "- Attach the listed character sheets as reference images when generating each shot.",
+        "- Attach the listed character sheets as reference images when generating each shot (generate the sheets first; see 'Character reference sheet prompts' in docs/SERIES_BIBLE.md).",
         "- File names are 0-based to match `compose` (`shot_00.png` is shot 1). A `.mp4` clip with the same name is used instead of the still when present.",
         "",
     ]

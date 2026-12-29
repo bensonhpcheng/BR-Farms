@@ -22,6 +22,6 @@
 5. **UGC and sponsorships (later):** brands already borrow fruit-drama characters for ads. Slice notes Burger King and iFood copied Brazilian fruit-novela characters ([Slice](https://slice.video/research/ai-fruit-drama-trend)). Pitch original-character integrations once the accounts have steady views. Use each platform's branded-content disclosure tools.
 
 ## Guardrails
-- Label AI content where required (TikTok realistic AIGC, YouTube realistic synthetic content, Meta photorealistic AI).
+- Label AI content on every post. The casts are photorealistic AI humans (Dec 29, 2026), so disclosure is required every time: TikTok's AI-generated content label, YouTube's "AI use" disclosure for realistic altered or synthetic content, and Meta's AI label ("AI info") plus the "AI-generated profile" account label. See [WORKFLOW.md](WORKFLOW.md#ai-disclosure-photorealistic-ai-humans) for the checklist and sources.
 - No copyrighted music. Use owned, licensed or generated audio. YouTube blocks claimed Shorts over one minute ([Shorts monetization](https://support.google.com/youtube/answer/10923658?hl=en)).
 - Keep episodes advertiser-friendly.

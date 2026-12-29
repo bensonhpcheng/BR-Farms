@@ -7,6 +7,9 @@ defaults:
   min_duration_s: 60
   max_duration_s: 90
   ai_label: true
+  # ai_disclosure: photorealistic AI humans (Dec 29, 2026) must be labelled on every platform.
+  # The posting sheet adds ai_disclosure and ai_disclosure_action per row.
+  ai_disclosure: true
 channels:
   - id: tiktok_main
     platform: tiktok

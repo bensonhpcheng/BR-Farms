@@ -17,6 +17,14 @@ from typing import Any
 from .common import ET, ROOT, load_yaml, log, now_et, read_json, write_json
 
 
+# What the poster must do on each platform for photorealistic AI content (checked Dec 29, 2026; see docs/WORKFLOW.md).
+AI_DISCLOSURE_ACTIONS = {
+    "tiktok": "Turn on the AI-generated content setting (label: 'creator labeled as AI-generated')",
+    "youtube_shorts": "In YouTube Studio Attributes, set 'AI use' to Yes (altered or synthetic content disclosure)",
+    "instagram_reels": "Turn on the AI label (AI info) on the Reel; keep the account's 'AI-generated profile' label on",
+}
+
+
 def load_channels(path: str | Path | None = None) -> dict[str, Any]:
     p = Path(path) if path else ROOT / "config" / "channels.yaml"
     if not p.exists():
@@ -77,6 +85,8 @@ def plan(days: int = 1, start: datetime | None = None, channels_path: str | None
                     "duration_s": ep.get("duration_s"), "title": ep.get("title"),
                     "caption": f"{caption} {tags}".strip(),
                     "ai_label": bool((cfg.get("defaults") or {}).get("ai_label", True)),
+                    "ai_disclosure": bool(ep.get("ai_disclosure", True)),
+                    "ai_disclosure_action": AI_DISCLOSURE_ACTIONS.get(ch["platform"], "Turn on the platform's AI label"),
                     "publisher": ch.get("publisher", "manual"), "status": "planned",
                 })
     rows.sort(key=lambda r: (r["publish_at_et"], r["channel"]))
@@ -112,7 +122,7 @@ def upload_youtube(row: dict[str, Any], privacy: str = "private") -> str:
         token.write_text(creds.to_json())
     yt = build("youtube", "v3", credentials=creds)
     status: dict[str, Any] = {"privacyStatus": privacy, "selfDeclaredMadeForKids": False}
-    if row.get("ai_label"):
+    if row.get("ai_disclosure", row.get("ai_label")):
         status["containsSyntheticMedia"] = True  # YouTube altered/synthetic disclosure field
     body = {
         "snippet": {"title": (row.get("title") or row["episode_id"])[:95] + " #shorts",

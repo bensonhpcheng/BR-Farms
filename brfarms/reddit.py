@@ -406,7 +406,7 @@ def premise_for_series(pick: dict[str, Any], series: dict[str, Any]) -> tuple[st
     return heuristic_premise(series, pick.get("conflict_category") or GENERIC_CATEGORY)
 
 
-LLM_PROMPT = """You turn trending Reddit story posts into ORIGINAL episode ideas for an animated sitcom with recurring characters.
+LLM_PROMPT = """You turn trending Reddit story posts into ORIGINAL episode ideas for a photorealistic sitcom with a recurring cast of fictional AI-generated human characters.
 
 Our series:
 {series_block}
@@ -435,6 +435,7 @@ def llm_remap(cands: list[dict[str, Any]], series_list: list[dict[str, Any]]) ->
 
     series_block = "\n".join(
         f"- {s['id']} ({s['title']}): {s['setting']} Cast: " + ", ".join(f"{c['name']} ({c['role']})" for c in s["cast"])
+        + (". Guests: " + ", ".join(f"{g['name']} ({g.get('role', 'guest')})" for g in s["guests"]) if s.get("guests") else "")
         for s in series_list)
     posts = "\n".join(
         f"{i + 1}. [r/{p['subreddit']}] {_strip_identifiers(p['title'])} :: {_strip_identifiers(p.get('selftext', ''))[:700]}"

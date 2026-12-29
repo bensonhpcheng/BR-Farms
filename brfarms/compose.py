@@ -249,7 +249,10 @@ def compose(script_path: str | Path, layout: str = "split", whisper_align_flag: 
         "episode_id": ep, "series": script["series"], "file": str(final), "layout": layout,
         "duration_s": total, "shots": len(shots), "cut_range_s": [MIN_CUT, MAX_CUT],
         "title": script.get("title"), "caption": script.get("caption"), "hashtags": script.get("hashtags"),
-        "ai_generated": True, "notes": notes, "status": "rendered",
+        "ai_generated": True,
+        # Photorealistic AI humans: AI disclosure is required on TikTok, YouTube and Instagram (docs/WORKFLOW.md).
+        "ai_disclosure": bool(script.get("ai_disclosure", True)),
+        "notes": notes, "status": "rendered",
     }
     write_json(final_dir / f"{ep}.manifest.json", manifest)
     log.info("rendered %s (%.1fs, %d shots, %s) -> %s", ep, total, len(shots), layout, final)

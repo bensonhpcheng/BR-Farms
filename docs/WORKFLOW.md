@@ -6,7 +6,7 @@ This is the upgraded operating workflow for BR-Farms. The original repo (May 202
 - **Instagram** (April 30, 2026): accounts that mostly re-upload others' work are not eligible for recommendations. Adding only a border, watermark, subtitles or a credit does not count as original. ([Instagram for Creators](https://creators.instagram.com/blog/rewarding-original-creators-on-instagram))
 - **TikTok**: content is "ineligible for the FYF if it includes unoriginal or reused material without anything new". ([TikTok Community Guidelines](https://www.tiktok.com/community-guidelines/en/integrity-authenticity))
 
-So the 2026 pipeline makes **original recurring-character series**: hybrid animal, object and food characters in a fixed sitcom-style setting (see [SERIES_BIBLE.md](SERIES_BIBLE.md)). The old harvest/slice code stays in the repo for reference, but it is not part of the monetizable workflow.
+So the 2026 pipeline makes **original recurring-character series**: photorealistic AI-generated human characters with human names in a fixed sitcom-style setting (see [SERIES_BIBLE.md](SERIES_BIBLE.md)). Until Dec 29, 2026 the casts were hybrid animal, object and food cartoon characters; Benson chose photorealistic humans, so every episode now needs AI disclosure (see [AI disclosure](#ai-disclosure-photorealistic-ai-humans) below). The old harvest/slice code stays in the repo for reference, but it is not part of the monetizable workflow.
 
 ## Launch decision (Dec 28, 2026)
 - **All three series launch in rotation:** `breakroom` → `laundromat` → `bodega` → repeat. The order lives in `config/series.json` under `"rotation"`. `python -m brfarms script`, `produce` and `batch` use the next series in rotation when `--series` is omitted (or `--series rotate`). The pointer is saved in `data/rotation_state.json`. Each series also cycles through its own formulas, so consecutive episodes of one series use different formulas.
@@ -62,7 +62,7 @@ So the 2026 pipeline makes **original recurring-character series**: hybrid anima
 - [ ] Hook text is 8 words or fewer and opens mid-conflict.
 - [ ] Total duration is at least 60s (TikTok Creator Rewards eligible videos are "at least 1 minute", [CRP terms](https://www.tiktok.com/legal/page/global/creator-rewards-program-us/en)).
 - [ ] The storyline differs from recent episodes of the same series.
-- [ ] No real people, copyrighted characters, or copyrighted music.
+- [ ] No real people, copyrighted characters, or copyrighted music. Characters are fictional humans; nothing implies they are real people.
 - [ ] The caption ends with a comment prompt.
 - [ ] For Reddit-inspired episodes: no wording, usernames or identifying details from the source post; the story is remapped to our cast and setting.
 
@@ -70,7 +70,7 @@ So the 2026 pipeline makes **original recurring-character series**: hybrid anima
 - `python -m brfarms storyboard --script data/scripts/<id>.json` writes `data/storyboards/<episode_id>.md` and `.json`. `batch` writes storyboards for every episode it makes.
 - About 25 shots of 1.5–2.5s, totalling at least 60s. Each shot lists shot number, start, duration, beat, characters, set, framing, camera motion, action, caption/dialogue and output path.
 - Shot 1 is marked as the 2-second **hook shot**. Up to 5 shots (hook, escalation, twist, ending) are marked as **optional video clips**; the rest are stills with slow zooms or pans.
-- Image prompts target Gemini Nano Banana at 9:16 and name the character sheets `assets/characters/<character>_sheet.png` to attach as references.
+- Image prompts ask Gemini Nano Banana for a photorealistic cinematic vertical 9:16 still with the set's natural lighting, describe each character's fixed look, and name the character reference sheets `assets/characters/<slug>_sheet.png` to attach. Generate the sheets first from the prompts in [SERIES_BIBLE.md](SERIES_BIBLE.md#character-reference-sheet-prompts).
 - Output paths are `assets/scenes/<episode_id>/shot_XX.png`. Numbering is 0-based to match `compose`, so shot 1 is `shot_00.png`. A `shot_XX.mp4` clip with the same name takes priority over the still.
 
 ### 6. Voice
@@ -79,7 +79,7 @@ So the 2026 pipeline makes **original recurring-character series**: hybrid anima
 - Word timings come from Edge word boundaries (or ElevenLabs alignment), otherwise they are spread evenly. `compose --whisper-align` refines them with Whisper.
 
 ### 7. Scene assets
-- Follow the episode storyboard in `data/storyboards/<episode_id>.md`. Generate one image (or short clip) per shot with Gemini Nano Banana (or your image/video tool), attaching the listed character sheets as reference so the characters stay consistent.
+- Follow the episode storyboard in `data/storyboards/<episode_id>.md`. Generate one photorealistic image (or short clip) per shot with Gemini Nano Banana (or your image/video tool), attaching the listed character sheets as reference so faces, hair and outfits stay consistent. Regenerate any shot where a face drifts or resembles a real person.
 - Save as `assets/scenes/<episode_id>/shot_XX.png|mp4`. If those are missing, `assets/scenes/<series>/shot_XX.*` is used. If neither exists, a labelled placeholder card is rendered.
 - Put satisfying or chaotic loops (owned or generated footage only) in `assets/backgrounds/*.mp4` for the split-screen bottom half.
 
@@ -92,16 +92,37 @@ So the 2026 pipeline makes **original recurring-character series**: hybrid anima
 - [ ] Watch it once on a phone. Captions are readable and synced, and nothing important sits under platform UI.
 - [ ] Audio is clear and the character voices are consistent.
 - [ ] It is at least 60s if it is going to TikTok for Creator Rewards.
+- [ ] Faces match the character reference sheets and none resembles a real person or celebrity.
+- [ ] The manifest has `ai_disclosure: true`, and the posting checklist in [AI disclosure](#ai-disclosure-photorealistic-ai-humans) is planned for each platform.
 
 ### 10–11. Scheduling and posting
 - `python -m brfarms schedule --days 1` writes `data/schedule/posting_sheet_<date>.csv/json` using the slots in `config/channels.yaml`. TikTok rows require 60s or more.
 - By default nothing is published. `--publish-due <sheet> --publish` uploads due YouTube rows through the YouTube Data API (OAuth via `client_secrets.json`) and sets `containsSyntheticMedia` when `ai_label` is true. TikTok and Instagram rows are marked `due_manual`.
-- Turn on the AI label on each platform as required (see [MONETIZATION.md](MONETIZATION.md) and [GROWTH_TACTICS_DEC2026.md](GROWTH_TACTICS_DEC2026.md)).
+- Turn on the AI label on every platform for every episode (photorealistic AI humans). The posting sheet lists `ai_disclosure` and `ai_disclosure_action` per row; see [AI disclosure](#ai-disclosure-photorealistic-ai-humans).
 
 ### 12. Analytics and feedback (weekly)
 - Export CSVs from TikTok Studio, YouTube Studio and Meta Business Suite into `data/analytics/inbox/`.
 - `python -m brfarms analytics` normalizes the columns, scores each episode (completion, engagement, shares, follows, reach), and writes per-series `do_more` / `do_less` lists by formula, hook type and platform.
 - Those weights feed `ideas` and the script prompt's "performance notes".
+
+## AI disclosure (photorealistic AI humans)
+
+Since Dec 29, 2026 the casts are photorealistic AI-generated humans, so every episode counts as realistic AI content and **must be disclosed on all three platforms**. Scripts, storyboards, render manifests and posting sheets carry `"ai_disclosure": true`; each posting-sheet row also has an `ai_disclosure_action` telling the poster what to switch on. Requirements checked Dec 29, 2026:
+
+| Platform | What to do | Why | Source |
+|----------|-----------|-----|--------|
+| TikTok | Turn on the AI-generated content setting when posting. The post then shows "creator labeled as AI-generated". | TikTok says it will "require creators to label AI-generated or significantly edited content that shows realistic-looking scenes or people", and "Unlabeled content may be removed, restricted, or labeled by our team". Its support page says "We also require creators to label all AI-generated content that contains realistic images, audio, and video". TikTok notes the setting "won't affect the distribution of your video as long as it doesn't violate our Community Guidelines". | [TikTok Community Guidelines: Edited Media and AIGC](https://www.tiktok.com/community-guidelines/en/integrity-authenticity), [TikTok Support: AI-generated content](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content) |
+| YouTube Shorts | In YouTube Studio, under Attributes, set "AI use" to Yes. This is YouTube's altered or synthetic content disclosure. | "We require creators to disclose AI-generated or altered content that seems realistic", including content that "Generates a realistic scene that didn't actually occur". For photorealistic content "a label in the video player may also appear". "Disclosing AI content alone won't limit a video's audience or impact its eligibility to earn money." Creators who consistently don't disclose "may be subject to manual application of a label, or penalties from YouTube, including removal of content or suspension from the YouTube Partner Program." The API upload sets `containsSyntheticMedia` when the row's `ai_disclosure` is true. | [YouTube Help: Disclosing use of GenAI content](https://support.google.com/youtube/answer/14328491?hl=en) |
+| Instagram Reels | Turn on the AI label (the "AI info" disclosure) on every Reel, and label the account as an "AI-generated profile". | Meta "require[s] people to disclose when they post organic content containing a photorealistic image or video, or realistic-sounding audio, that was digitally created or materially edited using AI", and "Disclosure is required for accounts that regularly feature an AI-generated person." Since Dec 2, 2026, undisclosed realistic AI content, and in some cases the profile, is ineligible for recommendations until labelled. "Instagram does not penalise content on the basis of an AI label." | [Meta Transparency Center: Transparency for AI-Generated Media](https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media), [Instagram for Creators, Dec 2, 2026](https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content) |
+
+Meta's Transparency Center page (updated Dec 2, 2026) calls the visible label "AI content"; Meta's newsroom still refers to the "AI info" label introduced in 2024. Either way, use the disclosure tool on the post.
+
+Checklist before every post:
+- [ ] TikTok: AI-generated content setting on.
+- [ ] YouTube Shorts: "AI use" = Yes (automatic for API uploads with `ai_disclosure: true`; confirm in Studio).
+- [ ] Instagram: AI label on the Reel, and the account's "AI-generated profile" label is on.
+- [ ] No character resembles a real person or celebrity; regenerate any face that does.
+- [ ] Captions and descriptions don't claim the people or events are real.
 
 ## Daily rhythm (America/New_York)
 | Time | What |
